@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Namorados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #16121f;
+    --surface: #221c30;
+    --surface-2: #2c2440;
+    --ada: #c39dff;
+    --ado: #66adff;
+    --cream: #f6f1ea;
+    --muted: #9086a8;
+    --line: rgba(246,241,234,0.10);
+    --danger: #ff5f6d;
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(255,139,107,0.16), transparent 60%),
+      radial-gradient(ellipse 800px 600px at 100% 110%, rgba(255,209,102,0.10), transparent 55%),
+      var(--bg);
+    color:var(--cream);
+    font-family:'Manrope', system-ui, sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- Landing ---------- */
+  .landing{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+  }
+  .card{
+    width:100%;
+    max-width:440px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:38px 32px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+    position:relative;
+    overflow:hidden;
+  }
+  .signature{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0;
+    margin-bottom:22px;
+    height:64px;
+  }
+  .dot{
+    width:16px;height:16px;border-radius:50%;
+    background:var(--ada);
+    box-shadow:0 0 0 0 rgba(132, 185, 255, 0.5);
+    animation:pulse 2.6s ease-in-out infinite;
+    flex-shrink:0;
+  }
+  .dot.gold{ background:var(--ado); animation-delay:1.3s; box-shadow:0 0 0 0 rgba(255,209,102,0.5);}
+  .wire{
+    flex:1;
+    max-width:120px;
+    height:1px;
+    background:linear-gradient(90deg, var(--ada), var(--ado));
+    opacity:0.55;
+    position:relative;
+  }
+  .wire::after{
+    content:'';
+    position:absolute; top:50%; left:0;
+    width:6px;height:6px;border-radius:50%;
+    background:var(--cream);
+    transform:translateY(-50%);
+    animation:travel 2.6s linear infinite;
+    box-shadow:0 0 8px 2px rgba(246,241,234,0.8);
+  }
+  @keyframes travel{
+    0%{ left:0%; opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{ left:100%; opacity:0;}
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(255,139,107,0.45);}
+    70%{ box-shadow:0 0 0 14px rgba(255,139,107,0);}
+    100%{ box-shadow:0 0 0 0 rgba(255,139,107,0);}
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    color:var(--muted);
+    text-align:center;
+    margin:0 0 6px;
+  }
+  .card h1{
+    font-size:30px;
+    text-align:center;
+    margin:0 0 8px;
+    color:var(--cream);
+  }
+  .card p.sub{
+    text-align:center;
+    color:var(--muted);
+    font-size:14.5px;
+    margin:0 0 30px;
+    line-height:1.5;
+  }
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:15px 18px;
+    border-radius:14px;
+    border:none;
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:transform .15s ease, filter .15s ease, opacity .15s ease;
+  }
+  .btn:active{ transform:scale(0.98); }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--ada), #66adff);
+    color:#231409;
+  }
+  .btn-primary:hover{ filter:brightness(1.08); }
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--cream);
+  }
+  .btn-ghost:hover{ background:rgba(246,241,234,0.05); }
+  .btn:disabled{ opacity:0.5; cursor:not-allowed; }
+  .divider{
+    display:flex; align-items:center; gap:14px;
+    margin:24px 0;
+    color:var(--muted);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .divider::before, .divider::after{
+    content:''; flex:1; height:1px; background:var(--line);
+  }
+  .join-row{
+    display:flex;
+    gap:10px;
+  }
+  .join-row input{
+    flex:1;
+    min-width:0;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:0 16px;
+    height:52px;
+    color:var(--cream);
+    font-family:'Manrope', monospace;
+    font-size:18px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    text-align:center;
+  }
+  .join-row input:focus{ outline:2px solid var(--ada); outline-offset:1px; }
+  .join-row .btn{ width:auto; padding:0 22px; height:52px; }
+  .error-msg{
+    color:var(--danger);
+    font-size:13px;
+    text-align:center;
+    margin-top:14px;
+    min-height:16px;
+  }
+  .foot-note{
+    text-align:center;
+    color:var(--muted);
+    font-size:12.5px;
+    margin-top:26px;
+    line-height:1.5;
+  }
+
+  /* ---------- Waiting / room code screen ---------- */
+  .waiting{
+    text-align:center;
+  }
+  .code-box{
+    background:var(--surface-2);
+    border:1px dashed var(--line);
+    border-radius:16px;
+    padding:20px;
+    margin:22px 0;
+  }
+  .code-box .code{
+    font-family:'Fraunces', serif;
+    font-size:38px;
+    letter-spacing:0.14em;
+    color:var(--ado);
+  }
+  .code-box .label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .spinner{
+    width:22px;height:22px;
+    border-radius:50%;
+    border:2.5px solid var(--line);
+    border-top-color:var(--ada);
+    animation:spin 0.9s linear infinite;
+    margin:0 auto 18px;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- Call screen ---------- */
+  .call{
+    display:none;
+    flex:1;
+    flex-direction:column;
+    height:100vh;
+    position:relative;
+  }
+  .call.active{ display:flex; }
+  .stage{
+    flex:1;
+    position:relative;
+    background:#0d0a15;
+    overflow:hidden;
+  }
+  video{
+    width:100%; height:100%;
+    object-fit:cover;
+    background:#0d0a15;
+    display:block;
+  }
+  #remoteVideo{ width:100%; height:100%; }
+  .empty-remote{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; color:var(--muted);
+  }
+  .pip{
+    position:absolute;
+    bottom:110px;
+    right:16px;
+    width:110px;
+    aspect-ratio:3/4;
+    border-radius:14px;
+    overflow:hidden;
+    border:1.5px solid var(--line);
+    box-shadow:0 12px 30px -10px rgba(0,0,0,0.7);
+    background:#0d0a15;
+    z-index:5;
+  }
+  .pip video{ transform:scaleX(-1); }
+  .status-pill{
+    position:absolute;
+    top:16px; left:16px;
+    display:flex; align-items:center; gap:8px;
+    background:rgba(22,18,31,0.65);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 14px 8px 10px;
+    font-size:12.5px;
+    color:var(--cream);
+    z-index:5;
+  }
+  .status-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--muted);
+  }
+  .status-dot.live{ background:#5ee0a0; animation:pulse-green 2s ease-in-out infinite; }
+  .status-dot.warn{ background:var(--ado); }
+  @keyframes pulse-green{
+    0%{ box-shadow:0 0 0 0 rgba(94,224,160,0.5);}
+    70%{ box-shadow:0 0 0 8px rgba(94,224,160,0);}
+    100%{ box-shadow:0 0 0 0 rgba(94,224,160,0);}
+  }
+  .room-pill{
+    position:absolute;
+    top:16px; right:16px;
+    background:rgba(22,18,31,0.65);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    z-index:5;
+  }
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+    background:var(--surface);
+    border-top:1px solid var(--line);
+  }
+  .ctrl{
+    width:52px; height:52px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--surface-2);
+    color:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:background .15s ease, transform .15s ease;
+    flex-shrink:0;
+  }
+  .ctrl:active{ transform:scale(0.94); }
+  .ctrl.off{ background:rgba(255,95,109,0.18); border-color:rgba(255,95,109,0.4); color:var(--danger); }
+  .ctrl.share-on{ background:rgba(255,209,102,0.18); border-color:rgba(255,209,102,0.5); color:var(--ado); }
+  .ctrl.hangup{
+    background:var(--danger);
+    border-color:var(--danger);
+    color:#2a0a0a;
+    width:60px; height:60px;
+  }
+  .ctrl svg{ width:22px; height:22px; }
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .dot, .wire::after, .status-dot.live, .spinner{ animation:none !important; }
+  }
+
+  @media (max-width:420px){
+    .card{ padding:30px 22px; }
+    .pip{ width:88px; bottom:96px; right:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- LANDING -->
+  <div class="landing" id="landingView">
+    <div class="card">
+      <div class="signature">
+        <div class="dot"></div>
+        <div class="wire"></div>
+        <div class="dot gold"></div>
+      </div>
+      <p class="eyebrow">EU TE AMO</p>
+      <h1>Namorado & Namorada</h1>
+      <p class="sub">Crie uma sala e mande o código para seu amor, ou entre com o código que você recebeu.</p>
+
+      <button class="btn btn-primary" id="createRoomBtn">CRIAR SALA</button>
+
+      <div class="divider">ou</div>
+
+      <div class="join-row">
+        <input type="text" id="joinCodeInput" placeholder="CÓDIGO" maxlength="8" autocomplete="off" autocapitalize="characters">
+        <button class="btn btn-primary" id="joinRoomBtn">ENTRAR</button>
+      </div>
+      <p class="error-msg" id="landingError"></p>
+
+      <p class="foot-note">Vídeo e tela são transmitidos direto entre os dois aparelhos. Funciona melhor quando os dois estão com boa conexão — em redes muito restritas (algumas Wi‑Fi corporativas) a conexão pode não fechar.</p>
+    </div>
+  </div>
+
+  <!-- WAITING (host only, before peer joins) -->
+  <div class="landing" id="waitingView" style="display:none;">
+    <div class="card waiting">
+      <div class="spinner"></div>
+      <p class="eyebrow">Sala criada</p>
+      <h1 style="font-size:22px;">Esperando seu amor entrar…</h1>
+      <div class="code-box">
+        <div class="label">Código da sala</div>
+        <div class="code" id="roomCodeDisplay">------</div>
+      </div>
+      <button class="btn btn-ghost" id="copyCodeBtn">Copiar código</button>
+      <p class="foot-note">Mande esse código pra seu amor. Assim que seu amor entrar, a chamada vai começar automaticamente.</p>
+      <button class="btn btn-ghost" style="margin-top:14px;" id="cancelWaitBtn">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- CALL SCREEN -->
+  <div class="call" id="callView">
+    <div class="stage">
+      <video id="remoteVideo" autoplay playsinline></video>
+      <div class="empty-remote" id="emptyRemote">
+        <div class="spinner"></div>
+        <span>Conectando com seu amor...</span>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot" id="connDot"></span>
+        <span id="connLabel">conectando</span>
+      </div>
+      <div class="room-pill" id="roomPill"></div>
+      <div class="pip">
+        <video id="localVideo" autoplay playsinline muted></video>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl" id="micBtn" title="Mudo/Ativar microfone">
+        <svg id="micIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        <span class="sr-only">Microfone</span>
+      </button>
+      <button class="ctrl" id="camBtn" title="Ligar/desligar câmera">
+        <svg id="camIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span class="sr-only">Câmera</span>
+      </button>
+      <button class="ctrl" id="shareBtn" title="Compartilhar tela">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="sr-only">Compartilhar tela</span>
+      </button>
+      <button class="ctrl hangup" id="hangupBtn" title="Encerrar chamada">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 9c-3.6 0-6.6 1-9.1 2.8-.5.4-.6 1.1-.2 1.6l2.1 2.7c.4.5 1.1.6 1.6.2 1-.7 2.1-1.3 3.3-1.6.5-.2.9-.6.9-1.1v-2.3c.4 0 .9-.1 1.4-.1s1 0 1.4.1v2.3c0 .5.4.9.9 1.1 1.2.3 2.3.9 3.3 1.6.5.4 1.2.3 1.6-.2l2.1-2.7c.4-.5.3-1.2-.2-1.6C18.6 10 15.6 9 12 9z"/></svg>
+        <span class="sr-only">Encerrar</span>
+      </button>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+
+  const landingView = $('landingView');
+  const waitingView = $('waitingView');
+  const callView = $('callView');
+  const landingError = $('landingError');
+
+  const config = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+
+  let roomId = null;
+  let role = null; // 'host' | 'guest'
+  let pc = null;
+  let localStream = null;
+  let screenStream = null;
+  let cameraTrack = null;
+  let videoSender = null;
+  let localCandidates = [];
+  let appliedRemoteCandidateCount = 0;
+  let pollTimer = null;
+  let remoteDescSet = false;
+  let micOn = true;
+  let camOn = true;
+  let sharing = false;
+  let cleanedUp = false;
+
+  function showView(view){
+    landingView.style.display = view === 'landing' ? 'flex' : 'none';
+    waitingView.style.display = view === 'waiting' ? 'flex' : 'none';
+    callView.classList.toggle('active', view === 'call');
+  }
+
+  function myCandKey(){ return `room:${roomId}:cand-${role}`; }
+  function peerCandKey(){ return `room:${roomId}:cand-${role === 'host' ? 'guest' : 'host'}`; }
+  function offerKey(){ return `room:${roomId}:offer`; }
+  function answerKey(){ return `room:${roomId}:answer`; }
+
+  async function setupMedia(){
+    localStream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: true });
+    cameraTrack = localStream.getVideoTracks()[0];
+    $('localVideo').srcObject = localStream;
+  }
+
+  function setupPeerConnection(){
+    pc = new RTCPeerConnection(config);
+
+    localStream.getTracks().forEach(track => {
+      const sender = pc.addTrack(track, localStream);
+      if (track.kind === 'video') videoSender = sender;
+    });
+
+    pc.onicecandidate = async (event) => {
+      if (event.candidate){
+        localCandidates.push(event.candidate.toJSON());
+        try {
+          await window.storage.set(myCandKey(), JSON.stringify(localCandidates), true);
+        } catch(e){ console.error('Erro ao salvar candidato ICE', e); }
+      }
+    };
+
+    pc.ontrack = (event) => {
+      const remoteVideo = $('remoteVideo');
+      if (remoteVideo.srcObject !== event.streams[0]){
+        remoteVideo.srcObject = event.streams[0];
+        $('emptyRemote').style.display = 'none';
+      }
+    };
+
+    pc.onconnectionstatechange = () => {
+      updateConnStatus(pc.connectionState);
+    };
+  }
+
+  function updateConnStatus(state){
+    const dot = $('connDot');
+    const label = $('connLabel');
+    dot.classList.remove('live','warn');
+    if (state === 'connected'){
+      dot.classList.add('live');
+      label.textContent = 'conectado';
+    } else if (state === 'connecting' || state === 'new'){
+      label.textContent = 'conectando';
+    } else if (state === 'disconnected'){
+      dot.classList.add('warn');
+      label.textContent = 'instável';
+    } else if (state === 'failed' || state === 'closed'){
+      label.textContent = 'desconectado';
+    }
+  }
+
+  async function pollSignaling(){
+    if (cleanedUp) return;
+    try {
+      if (role === 'host' && !remoteDescSet){
+        const res = await safeGet(answerKey());
+        if (res && res.value){
+          const answer = JSON.parse(res.value);
+          await pc.setRemoteDescription(new RTCSessionDescription(answer));
+          remoteDescSet = true;
+        }
+      }
+      if (role === 'guest' && !remoteDescSet){
+        const res = await safeGet(offerKey());
+        if (res && res.value){
+          const offer = JSON.parse(res.value);
+          await pc.setRemoteDescription(new RTCSessionDescription(offer));
+          remoteDescSet = true;
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          await window.storage.set(answerKey(), JSON.stringify(answer), true);
+        }
+      }
+      if (remoteDescSet){
+        const res = await safeGet(peerCandKey());
+        if (res && res.value){
+          const candidates = JSON.parse(res.value);
+          for (let i = appliedRemoteCandidateCount; i < candidates.length; i++){
+            try { await pc.addIceCandidate(new RTCIceCandidate(candidates[i])); }
+            catch(e){ console.error('Erro ao aplicar candidato remoto', e); }
+          }
+          appliedRemoteCandidateCount = candidates.length;
+        }
+      }
+    } catch(e){
+      console.error('Erro no polling de sinalização', e);
+    }
+  }
+
+  async function safeGet(key){
+    try { return await window.storage.get(key, true); }
+    catch(e){ return null; }
+  }
+
+  async function createRoom(){
+    landingError.textContent = '';
+    try {
+      roomId = Math.random().toString(36).slice(2,8).toUpperCase();
+      role = 'host';
+      $('roomCodeDisplay').textContent = roomId;
+      $('roomPill').textContent = 'sala ' + roomId;
+      showView('waiting');
+
+      await setupMedia();
+      setupPeerConnection();
+
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      await window.storage.set(offerKey(), JSON.stringify(offer), true);
+
+      pollTimer = setInterval(async () => {
+        await pollSignaling();
+        if (remoteDescSet){
+          showView('call');
+        }
+      }, 1200);
+    } catch(e){
+      console.error(e);
+      landingError.textContent = 'Não consegui acessar sua câmera/microfone. Verifique as permissões.';
+      showView('landing');
+    }
+  }
+
+  async function joinRoom(code){
+    landingError.textContent = '';
+    if (!code || code.trim().length < 3){
+      landingError.textContent = 'Digite um código de sala válido.';
+      return;
+    }
+    try {
+      roomId = code.trim().toUpperCase();
+      role = 'guest';
+      $('roomPill').textContent = 'sala ' + roomId;
+
+      const offerRes = await safeGet(offerKey());
+      if (!offerRes || !offerRes.value){
+        landingError.textContent = 'Sala não encontrada. Confira o código.';
+        return;
+      }
+
+      await setupMedia();
+      setupPeerConnection();
+      showView('call');
+
+      pollTimer = setInterval(pollSignaling, 1200);
+    } catch(e){
+      console.error(e);
+      landingError.textContent = 'Não consegui acessar sua câmera/microfone. Verifique as permissões.';
+    }
+  }
+
+  function toggleMic(){
+    if (!localStream) return;
+    micOn = !micOn;
+    localStream.getAudioTracks().forEach(t => t.enabled = micOn);
+    $('micBtn').classList.toggle('off', !micOn);
+  }
+
+  function toggleCam(){
+    if (!localStream) return;
+    camOn = !camOn;
+    localStream.getVideoTracks().forEach(t => t.enabled = camOn);
+    $('camBtn').classList.toggle('off', !camOn);
+  }
+
+  async function toggleShare(){
+    if (!sharing){
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+        const screenTrack = screenStream.getVideoTracks()[0];
+        if (videoSender) await videoSender.replaceTrack(screenTrack);
+        $('localVideo').srcObject = screenStream;
+        $('localVideo').style.transform = 'none';
+        sharing = true;
+        $('shareBtn').classList.add('share-on');
+        screenTrack.onended = () => { stopShare(); };
+      } catch(e){
+        console.error('Compartilhamento de tela cancelado ou falhou', e);
+      }
+    } else {
+      stopShare();
+    }
+  }
+
+  async function stopShare(){
+    if (!sharing) return;
+    if (videoSender && cameraTrack) await videoSender.replaceTrack(cameraTrack);
+    $('localVideo').srcObject = localStream;
+    $('localVideo').style.transform = '';
+    if (screenStream) screenStream.getTracks().forEach(t => t.stop());
+    screenStream = null;
+    sharing = false;
+    $('shareBtn').classList.remove('share-on');
+  }
+
+  function hangup(){
+    cleanedUp = true;
+    if (pollTimer) clearInterval(pollTimer);
+    if (pc) pc.close();
+    if (localStream) localStream.getTracks().forEach(t => t.stop());
+    if (screenStream) screenStream.getTracks().forEach(t => t.stop());
+    roomId = null; role = null; pc = null; localStream = null; screenStream = null;
+    localCandidates = []; appliedRemoteCandidateCount = 0; remoteDescSet = false;
+    micOn = true; camOn = true; sharing = false; cleanedUp = false;
+    $('emptyRemote').style.display = 'flex';
+    $('remoteVideo').srcObject = null;
+    $('joinCodeInput').value = '';
+    showView('landing');
+  }
+
+  $('createRoomBtn').addEventListener('click', createRoom);
+  $('joinRoomBtn').addEventListener('click', () => joinRoom($('joinCodeInput').value));
+  $('joinCodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoom($('joinCodeInput').value); });
+  $('cancelWaitBtn').addEventListener('click', hangup);
+  $('copyCodeBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(roomId);
+      $('copyCodeBtn').textContent = 'Copiado!';
+      setTimeout(() => { $('copyCodeBtn').textContent = 'Copiar código'; }, 1500);
+    } catch(e){ /* ignore */ }
+  });
+  $('micBtn').addEventListener('click', toggleMic);
+  $('camBtn').addEventListener('click', toggleCam);
+  $('shareBtn').addEventListener('click', toggleShare);
+  $('hangupBtn').addEventListener('click', hangup);
+
+  showView('landing');
+})();
+</script>
+</body>
+</html>
